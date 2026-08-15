@@ -28,7 +28,7 @@ urlpatterns = [
     path('volumes/<int:pk>/', VolumeDetailView.as_view(), name='volume-detail-view'),
     path('views/', view_counts, name='view-counts'),
     path('articles/<int:pk>/views/', article_view_count, name='article-view-count'),
-    path('articles/current/', LatestArticleView.as_view(), name='latest-article-view'),
     path('volumes/<int:pk>/views/', volume_view_count, name='volume-view-count'),
+    path('articles/current/', LatestArticleView.as_view(), name='latest-article-view'),
     path('', include(router.urls)),
 ]

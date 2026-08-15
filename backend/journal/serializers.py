@@ -11,7 +11,7 @@ class ArticleSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'title', 'citation', 'abstract', 'manuscript_file',
             'manuscript_url', 'pages', 'keywords', 'date_approved', 'authors',
-            'author_affiliations', 'status', 'volume', 'volume_label',
+            'author_affiliations', 'status', 'volume', 'volume_label', 'doi',
             'view_count', 'created_at', 'updated_at',
         ]
 

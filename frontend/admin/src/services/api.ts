@@ -33,6 +33,7 @@ export interface Article {
   author_affiliations: string;
   status: ArticleStatus;
   volume: number | null;
+  doi: string | null;
   volume_label: string;
   created_at: string;
   updated_at: string;

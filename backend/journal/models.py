@@ -44,6 +44,7 @@ class Article(models.Model):
     author_affiliations = models.CharField(max_length=10000, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_DRAFT)
     volume = models.ForeignKey(Volume, on_delete=models.SET_NULL, blank=True, null=True, related_name='articles')
+    doi = models.URLField(null=True, blank=True)
     view_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

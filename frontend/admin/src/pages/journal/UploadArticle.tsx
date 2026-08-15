@@ -15,6 +15,8 @@ interface ArticleForm {
   status: ArticleStatus;
   volume: string;
   manuscript_file?: File;
+  doi?: string;
+  citation: string;
 }
 
 const emptyArticle: ArticleForm = {
@@ -25,6 +27,8 @@ const emptyArticle: ArticleForm = {
   author_affiliations: "",
   status: "draft",
   volume: "",
+  doi: "",
+  citation: "",
 };
 
 export default function UploadArticle() {
@@ -49,6 +53,8 @@ export default function UploadArticle() {
             author_affiliations: article.author_affiliations,
             status: article.status,
             volume: article.volume ? String(article.volume) : "",
+            doi: article.doi ?? "",
+            citation: article.citation,
           });
         }
       })
@@ -94,6 +100,8 @@ export default function UploadArticle() {
           </select>
           <textarea className="min-h-32 rounded-lg border border-gray-300 bg-transparent px-4 py-3 text-sm dark:border-gray-700 dark:text-white" placeholder="Abstract" value={form.abstract} onChange={(event) => updateForm("abstract", event.target.value)} />
           <input className="h-11 rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:text-white" placeholder="Authors" value={form.authors} onChange={(event) => updateForm("authors", event.target.value)} />
+          <input className="h-11 rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:text-white" placeholder="DOI" value={form.doi} onChange={(event) => updateForm("doi", event.target.value)} />
+          <input className="h-11 rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:text-white" placeholder="Citation" value={form.citation} onChange={(event) => updateForm("citation", event.target.value)} />
           <input className="h-11 rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:text-white" placeholder="Authors affiliation" value={form.author_affiliations} onChange={(event) => updateForm("author_affiliations", event.target.value)} />
           <input className="h-11 rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:text-white" placeholder="Keywords" value={form.keywords} onChange={(event) => updateForm("keywords", event.target.value)} />
           <select className="h-11 rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:text-white" value={form.status} onChange={(event) => updateForm("status", event.target.value)}>
