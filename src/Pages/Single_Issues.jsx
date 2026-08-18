@@ -6,6 +6,7 @@ import Footer from '../Components/Footer'
 import memberImg from '../Img-db/member1.jpg'
 import memberImg2 from '../Img-db/member2.jpg'
 import PdfDownloadButton from '../Components/PdfDownloadButton';
+import { trackArticleView } from '../utils/articleTracking';
 
 
 const Single_Issues = () => {
@@ -48,6 +49,42 @@ const Single_Issues = () => {
         : Array.isArray(volume?.article_set)
             ? volume.article_set
             : [];
+
+    const incrementArticleViewCount = (articleId) => {
+        setVolume((prevVolume) => {
+            if (!prevVolume) {
+                return prevVolume;
+            }
+
+            const updateArticles = (items) => Array.isArray(items)
+                ? items.map((item) => {
+                    if (Number(item.id) !== Number(articleId)) {
+                        return item;
+                    }
+
+                    const nextCount = Number(item.view_count ?? item.views ?? 0) + 1;
+                    return {
+                        ...item,
+                        view_count: nextCount,
+                        views: nextCount,
+                    };
+                })
+                : items;
+
+            return {
+                ...prevVolume,
+                articles: updateArticles(prevVolume.articles),
+                article_set: updateArticles(prevVolume.article_set),
+            };
+        });
+    };
+
+    const handleArticleViewClick = async (articleId) => {
+        const wasTracked = await trackArticleView(articleId);
+        if (wasTracked) {
+            incrementArticleViewCount(articleId);
+        }
+    };
 
     const issueSources = Array.isArray(volume?.issues)
         ? volume.issues
@@ -191,7 +228,7 @@ const Single_Issues = () => {
                                                 <div key={article.id} className="journal-column">
                                                     <div className="article-row-card">
                                                         <div className="article-main-body">
-                                                            <Link to={`/articles/${article.id}`} className="article-title-link">
+                                                            <Link to={`/articles/${article.id}`} className="article-title-link" onClick={() => handleArticleViewClick(article.id)}>
                                                                 <h4 className="article-row-title">{article.title}</h4>
                                                             </Link>
 
@@ -205,7 +242,7 @@ const Single_Issues = () => {
                                                         </div>
 
                                                         <div className="article-right-actions">
-                                                            <Link to={`/articles/${article.id}`} className="btn-action-read">Read</Link>
+                                                            <Link to={`/articles/${article.id}`} className="btn-action-read" onClick={() => handleArticleViewClick(article.id)}>Read</Link>
                                                             <PdfDownloadButton article={article} />
                                                         </div>
                                                     </div>

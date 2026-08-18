@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import Footer from '../Components/Footer'
 import ShareBtn from '../Components/ShareBtn'
 import PdfDownloadButton from '../Components/PdfDownloadButton'
+import { trackArticleView } from '../utils/articleTracking'
 
 const Single_Article = () => {
     const { id } = useParams();
@@ -37,7 +38,23 @@ const Single_Article = () => {
                     throw new Error(`Articles with ID ${id} was not found in the list.`);
                 }
 
-                setArticle(targetedArticle);
+                const nextArticle = {
+                    ...targetedArticle,
+                    view_count: Number(targetedArticle.view_count ?? targetedArticle.views ?? 0),
+                    views: Number(targetedArticle.views ?? targetedArticle.view_count ?? 0),
+                };
+
+                setArticle(nextArticle);
+
+                const wasTracked = await trackArticleView(targetedArticle.id);
+                if (wasTracked) {
+                    const updatedViewCount = Number(nextArticle.view_count || nextArticle.views || 0) + 1;
+                    setArticle((prev) => prev ? {
+                        ...prev,
+                        view_count: updatedViewCount,
+                        views: updatedViewCount,
+                    } : prev);
+                }
             } catch (err) {
                 console.error("Failed to fetch article data:", err);
                 setError(err.message);

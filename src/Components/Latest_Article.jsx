@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './Latest_Article.css'
 import { Link, useLocation } from 'react-router'
 import PaginationBtn from './PaginationBtn';
+import { trackArticleView } from '../utils/articleTracking';
 
 const Latest_Article = () => {
     const [articles, setArticles] = useState([]);
@@ -37,6 +38,21 @@ const Latest_Article = () => {
     const shouldShowPagination = isArticlePage && articles.length > articlesPerPage;
     const shouldShowViewAllButton = !isArticlePage;
 
+    const incrementArticleViewCount = (articleId) => {
+        setArticles((prevArticles) => prevArticles.map((item) => {
+            if (Number(item.id) !== Number(articleId)) {
+                return item;
+            }
+
+            const nextCount = Number(item.view_count ?? item.views ?? 0) + 1;
+            return {
+                ...item,
+                view_count: nextCount,
+                views: nextCount,
+            };
+        }));
+    };
+
     useEffect(() => {
         if (currentPage > totalPages) {
             setCurrentPage(totalPages);
@@ -55,7 +71,17 @@ const Latest_Article = () => {
 
                 <div className="articles-grid">
                     {visibleArticles.map((article) => (
-                        <Link to={`/articles/${article.id}`} key={article.id} className="articles-box">
+                        <Link
+                            to={`/articles/${article.id}`}
+                            key={article.id}
+                            className="articles-box"
+                            onClick={async () => {
+                                const wasTracked = await trackArticleView(article.id);
+                                if (wasTracked) {
+                                    incrementArticleViewCount(article.id);
+                                }
+                            }}
+                        >
                             <div className="article-card">
                                 <h3>{article.title}</h3>
                                 <p className="authors">{article.authors}</p>
@@ -64,7 +90,7 @@ const Latest_Article = () => {
                                 <div className="meta-row">
                                     <p className="authors">DOI: {article.doi}</p>
                                     <p className="authors">{article.pages || "Page 101"}</p>
-                                    <p className="authors">👁️ {article.view_count || "views"}</p>
+                                    <p className="authors">👁️ views {article.view_count}</p>
                                 </div>
                             </div>
                         </Link>

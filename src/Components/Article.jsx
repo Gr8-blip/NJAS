@@ -1,12 +1,29 @@
 import React, { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Pagination, Autoplay } from 'swiper/modules'
+import { Link } from 'react-router'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import './Article.css'
+import { trackArticleView } from '../utils/articleTracking'
 
 const Article = () => {
     const [articles, setArticles] = useState([]);
+
+    const incrementArticleViewCount = (articleId) => {
+        setArticles((prevArticles) => prevArticles.map((item) => {
+            if (Number(item.id) !== Number(articleId)) {
+                return item;
+            }
+
+            const nextCount = Number(item.view_count ?? item.views ?? 0) + 1;
+            return {
+                ...item,
+                view_count: nextCount,
+                views: nextCount,
+            };
+        }));
+    };
 
     useEffect(() => {
         const fetchArticle = async () => {
@@ -50,7 +67,19 @@ const Article = () => {
                                         </ul>
                                         <p>{article.description}</p>
                                         <div className="actions-bar">
-                                            <button className="btn btn-secondary" id="btn-cite">Read full article</button>
+                                            <Link
+                                                to={`/articles/${article.id}`}
+                                                className="btn btn-secondary"
+                                                id="btn-cite"
+                                                onClick={async () => {
+                                                    const wasTracked = await trackArticleView(article.id);
+                                                    if (wasTracked) {
+                                                        incrementArticleViewCount(article.id);
+                                                    }
+                                                }}
+                                            >
+                                                Read full article
+                                            </Link>
                                             <button className="btn btn-secondary" id="btn-cite">Cite article</button>
                                         </div>
                                     </div>

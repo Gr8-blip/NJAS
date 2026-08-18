@@ -1,9 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import './Current_Article.css'
+import { trackArticleView } from '../utils/articleTracking'
 
 const Current_Article = () => {
     const [currentArticles, setArticles] = useState([]);
+
+    const incrementCurrentArticleViewCount = (articleId) => {
+        setArticles((prevArticle) => {
+            if (!prevArticle || Number(prevArticle.id) !== Number(articleId)) {
+                return prevArticle;
+            }
+
+            const nextCount = Number(prevArticle.view_count ?? prevArticle.views ?? 0) + 1;
+            return {
+                ...prevArticle,
+                view_count: nextCount,
+                views: nextCount,
+            };
+        });
+    };
 
     useEffect(() => {
         const fetchArticle = async () => {
@@ -33,7 +49,12 @@ const Current_Article = () => {
                         <li><strong>Authors:</strong> {currentArticles.authors}</li>
                     </ul>
                     <div className="actions-bar">
-                        <button><Link to={`/articles/${currentArticles.id}`}>Read</Link></button>
+                        <button><Link to={`/articles/${currentArticles.id}`} onClick={async () => {
+                            const wasTracked = await trackArticleView(currentArticles.id);
+                            if (wasTracked) {
+                                incrementCurrentArticleViewCount(currentArticles.id);
+                            }
+                        }}>Read</Link></button>
                         <button className="btn btn-secondary" id="btn-cite">Cite article</button>
                     </div>
                 </section>
