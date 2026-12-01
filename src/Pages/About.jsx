@@ -1,5 +1,6 @@
 import React from 'react'
 import '../Components/About.css'
+import '../Components/Current_Article.css'
 import { Link } from 'react-router'
 import Footer from '../Components/Footer'
 

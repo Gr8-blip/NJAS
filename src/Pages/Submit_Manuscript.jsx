@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router'
+import Footer from '../Components/Footer'
 
 const Submit_Manuscript = () => {
     return (
@@ -326,6 +327,8 @@ const Submit_Manuscript = () => {
                     </div>
                 </aside>
             </section>
+
+            <Footer />
         </>
     )
 }

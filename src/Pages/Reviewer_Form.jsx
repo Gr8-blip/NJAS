@@ -225,36 +225,38 @@ const Reviewer_Form = () => {
 
                 <aside className='sidebar-rail'>
                     <div className="widget">
-                        <h4 className="widget-title">QUICK LINKS</h4>
+                        <div className="widget-title">QUICK LINKS</div>
                         <ul className="widget-list">
-                            <li><Link to="/submit-manuscript">Submit a manuscript <span className="arrow">›</span></Link></li>
-                            <li><Link to="/author-guidelines">Author guidelines <span className="arrow">›</span></Link></li>
-                            <li><Link to="/editorial-policies">Editorial policies <span className="arrow">›</span></Link></li>
-                            <li><Link to="/products-payment">Product Payment <span className="arrow">›</span></Link></li>
-                            <li><Link to='/publication-ethics'>Publication Ethics <span className="arrow">›</span></Link></li>
-                            <li><Link to='/privacy-policy'>Privacy Policy <span className="arrow">›</span></Link></li>
+                            <li><a href="/submit-manuscript">Submit a manuscript <span className="arrow">›</span></a></li>
+                            <li><a href="/author-guidelines">Author guidelines <span className="arrow">›</span></a></li>
+                            <li><a href="/editorial-policies">Editorial policies <span className="arrow">›</span></a></li>
+                            <li><a href="/products-payment">Product Payment <span className="arrow">›</span></a></li>
+                            <li><a href='/publication-ethics'>Publication Ethics <span className="arrow">›</span></a></li>
+                            <li><a href='/privacy-policy'>Privacy Policy <span className="arrow">›</span></a></li>
                         </ul>
                     </div>
                     <div className="widget">
                         <h4 className="widget-title">CONTACT</h4>
                         <div className="contact-box">
                             <div className="contact-item">
-                                <span className="lbl">Email</span>
-                                <a href="mailto:jsppharm@uniben.edu" className="val link">jsppharm@uniben.edu</a>
-                            </div>
-                            <div className="contact-item">
-                                <span className="lbl">Phone</span>
-                                <span className="val">+234 807 804 4144</span>
-                            </div>
-                            <div className="contact-item">
-                                <span className="lbl">Address</span>
-                                <span className="val">Faculty of Pharmacy, <br /> University of Benin,</span>
-                                <span className="val">Edo State, Nigeria</span>
-                            </div>
-                            <div className="contact-item">
-                                <span className="lbl">Office Hours</span>
-                                <span className="val">Mon-Fri: 9am - 5pm EST</span>
-                                {/* <button className="btn-subscribe">Schedule a Meeting</button> */}
+                                <div className="contact-item">
+                                    <span className="lbl">Email</span>
+                                    <a href="mailto:jsppharm@uniben.edu" className="val link">jsppharm@uniben.edu</a>
+                                </div>
+                                <div className="contact-item">
+                                    <span className="lbl">Phone</span>
+                                    <span className="val">+234 807 804 4144</span>
+                                </div>
+                                <div className="contact-item">
+                                    <span className="lbl">Address</span>
+                                    <span className="val">Faculty of Pharmacy, <br /> University of Benin,</span>
+                                    <span className="val">Edo State, Nigeria</span>
+                                </div>
+                                <div className="contact-item">
+                                    <span className="lbl">Office Hours</span>
+                                    <span className="val">Mon-Fri: 9am - 5pm EST</span>
+                                    {/* <button className="btn-subscribe">Schedule a Meeting</button> */}
+                                </div>
                             </div>
                         </div>
                     </div>

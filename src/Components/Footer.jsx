@@ -18,7 +18,7 @@ const Footer = () => {
                             <li><Link to="/about">About Us</Link></li>
                             <li><Link to="/editorial">Editorial Board</Link></li>
                             <li><Link to="/contact">Contact</Link></li>
-                            <li><Link to="/advertise">Advertise</Link></li>
+                            {/* <li><Link to="/advertising">Advertise</Link></li> */}
                         </ul>
                     </div>
                     <div>
@@ -26,15 +26,17 @@ const Footer = () => {
                         <ul>
                             <li><Link to="/author-guidelines">Author Guidelines</Link></li>
                             <li><Link to="/submit-manuscript">Submit Manuscript</Link></li>
-                            <li><Link to="/open-access-policy">Open Access Policy</Link></li>
+                            <li><Link to="/advertising">Advertise</Link></li>
+                            {/* <li><Link to="/open-access-policy">Open Access Policy</Link></li> */}
                         </ul>
                     </div>
                     <div>
                         <h4>LEGAL</h4>
                         <ul>
-                            <li><Link to="/privacy">Privacy Policy</Link></li>
+                            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
                             <li><Link to="/terms">Terms of Service</Link></li>
-                            <li><Link to="/accessibility">Accessibility</Link></li>
+                            <li><Link to="/open-access-policy">Open Access Policy</Link></li>
+                            {/* <li><Link to="/accessibility">Accessibility</Link></li> */}
                         </ul>
                     </div>
                 </div>
